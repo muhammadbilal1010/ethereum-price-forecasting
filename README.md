@@ -16,9 +16,9 @@ ETH-USD daily price history downloaded at run time with `yfinance`. Features: la
 
 ## Approach
 
-- Train/test split (80/20) with a fixed random seed, so results are reproducible.
-- Feature scaling (`StandardScaler`) for linear models and neural networks, which need it; tree-based models (Random Forest, XGBoost) use the original features.
-- All models are evaluated on the same held-out test set for a fair comparison.
+- Time-based train/test split (80/20, no shuffling), so the model is only ever tested on days after its training data.
+- Feature scaling (`StandardScaler`) for the MLP, which needs it; tree-based models (Random Forest, XGBoost) use the original features.
+- All models are evaluated on the same held-out test period with R², MAE, MSE and RMSE; see `results.md` for a real run.
 
 ## How to run
 
@@ -29,7 +29,7 @@ python main.py
 
 ## Results
 
-Run `python main.py` to generate the results. If a `results.md` file is present in this repository, it contains the real output from an actual run of `main.py`.
+See [`results.md`](results.md) for the real output from an actual run on 2026-12-13. Run `python main.py` to reproduce it; numbers may vary slightly with library versions and, for Ethereum, with newer price data.
 
 ## Project structure
 
